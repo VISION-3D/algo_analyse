@@ -1,0 +1,41 @@
+Algorithme ANALYSE_PHRASE
+
+Variables :
+    caractere : caractère
+    longueur, nb_mots, nb_voyelles : entiers
+    precedent_est_espace : booléen
+
+Début
+    longueur = 0
+    nb_mots = 0
+    nb_voyelles = 0
+    precedent_est_espace = VRAI
+
+    Afficher "Entrer une phrase se terminant par un point :"
+
+    Répéter
+        Lire caractere
+
+        longueur = longueur + 1
+
+        Si caractere = 'a' ou 'e' ou 'i' ou 'o' ou 'u' ou 'y'
+           ou caractere = 'A' ou 'E' ou 'I' ou 'O' ou 'U' ou 'Y' alors
+            nb_voyelles = nb_voyelles + 1
+        FinSi
+
+        Si caractere ≠ ' ' ET caractere ≠ '.' alors
+            Si precedent_est_espace = VRAI alors
+                nb_mots = nb_mots + 1
+                precedent_est_espace = FAUX
+            FinSi
+        Sinon
+            precedent_est_espace = VRAI
+        FinSi
+
+    Jusqu'à ce que caractere = '.'
+
+    Afficher "Longueur de la phrase : ", longueur
+    Afficher "Nombre de mots : ", nb_mots
+    Afficher "Nombre de voyelles : ", nb_voyelles
+
+Fin
